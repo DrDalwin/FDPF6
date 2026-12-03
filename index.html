@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3-Year Cycle Slide Deck: Sub Themes 4.1 & 4.2 (2023–26)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              900: '#0B192C',
+              800: '#132743',
+              700: '#1E3E62',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #E2E8F0;
+      color: #0F172A;
+      font-variant-numeric: tabular-nums;
+    }
+    .tab-btn-active {
+      background-color: #0D9488;
+      color: #FFFFFF;
+      box-shadow: 0 2px 10px rgba(13, 148, 136, 0.35);
+    }
+    .subtab-active-41 {
+      background-color: #0D9488;
+      color: #FFFFFF;
+    }
+    .subtab-active-42 {
+      background-color: #4F46E5;
+      color: #FFFFFF;
+    }
+    @keyframes slideFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .slide-animate {
+      animation: slideFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    /* Clean Full Screen Presentation Mode */
+    body.presentation-mode header {
+      display: none !important;
+    }
+    body.presentation-mode #stageWrapper {
+      padding-top: 1.25rem;
+      padding-bottom: 1.25rem;
+    }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-teal-100 selection:text-teal-900">
+
+  <!-- Compact Top Presentation Bar -->
+  <header class="bg-navy-900 text-white border-b border-slate-800 shadow-md no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Deck Title & Theme Filter -->
+      <div class="flex flex-wrap items-center gap-3">
+        <div class="flex items-center gap-2 pr-2 border-r border-slate-700">
+          <span class="px-2.5 py-1 rounded-md text-xs font-extrabold uppercase tracking-wider bg-teal-500/20 text-teal-300 border border-teal-500/30">
+            2023–26 Cycle
+          </span>
+          <span class="font-display font-bold text-sm sm:text-base text-white hidden sm:inline">
+            Sub Themes 4.1 & 4.2
+          </span>
+        </div>
+
+        <!-- Theme Filter Pills -->
+        <div class="inline-flex p-1 rounded-xl bg-slate-800 border border-slate-700 gap-1">
+          <button id="themeTab-all" onclick="switchTheme('all')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition tab-btn-active">
+            All Cards (13)
+          </button>
+          <button id="themeTab-4.1" onclick="switchTheme('4.1')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition">
+            4.1 SDGs (9)
+          </button>
+          <button id="themeTab-4.2" onclick="switchTheme('4.2')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition">
+            4.2 Service Learning (4)
+          </button>
+        </div>
+      </div>
+
+      <!-- Year Mode Switcher & Utilities -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="inline-flex p-1 rounded-xl bg-slate-800 border border-slate-700 gap-1">
+          <button id="periodTab-compare" onclick="switchPeriod('compare')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition subtab-active-41">
+            3-Year Compare
+          </button>
+          <button id="periodTab-2324" onclick="switchPeriod('2324')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition">
+            2023–24
+          </button>
+          <button id="periodTab-2425" onclick="switchPeriod('2425')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition">
+            2024–25
+          </button>
+          <button id="periodTab-2526" onclick="switchPeriod('2526')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition">
+            2025–26
+          </button>
+        </div>
+
+        <button id="toggleGuideBtn" onclick="toggleGuidelines()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition" title="Toggle Entry Guidelines">
+          <svg class="w-4 h-4 text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span id="guideBtnText" class="hidden md:inline">Guidelines: Off</span>
+        </button>
+
+        <button onclick="togglePresentationMode()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm transition" title="Press F for Full Screen">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+          <span>Full Screen</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Floating Exit Full Screen Pill -->
+  <button id="exitPresentationBtn" onclick="togglePresentationMode()" class="hidden fixed top-4 right-4 z-50 bg-navy-900/90 backdrop-blur text-white px-4 py-2 rounded-full shadow-xl border border-slate-700 text-xs font-bold hover:bg-slate-800 transition flex items-center gap-2">
+    <svg class="w-4 h-4 text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+    Exit Full Screen (F)
+  </button>
+
+  <!-- Main Single-Card Presentation Stage -->
+  <main id="stageWrapper" class="flex-1 flex items-center justify-center px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
+    <div class="w-full max-w-[96vw] 2xl:max-w-[1680px] mx-auto flex items-center gap-3 sm:gap-5">
+
+      <!-- Left Previous Arrow Button (Desktop) -->
+      <button id="prevSideBtn" onclick="prevSlide()" aria-label="Previous Card" class="hidden lg:flex items-center justify-center w-14 h-28 rounded-2xl bg-white hover:bg-navy-900 text-slate-700 hover:text-white border border-slate-300 shadow-md transition shrink-0 disabled:opacity-30 disabled:pointer-events-none">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+      </button>
+
+      <!-- Active Single Hero Card Container -->
+      <div id="activeCardStage" class="w-full">
+        <!-- Rendered dynamically via JS -->
+      </div>
+
+      <!-- Right Next Arrow Button (Desktop) -->
+      <button id="nextSideBtn" onclick="nextSlide()" aria-label="Next Card" class="hidden lg:flex items-center justify-center w-14 h-28 rounded-2xl bg-white hover:bg-navy-900 text-slate-700 hover:text-white border border-slate-300 shadow-md transition shrink-0 disabled:opacity-30 disabled:pointer-events-none">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+      </button>
+
+    </div>
+  </main>
+
+  <!-- Bottom Slide Deck Navigation & Quick Jump Strip -->
+  <footer class="bg-white border-t border-slate-300 px-4 sm:px-6 py-3 shadow-inner no-print">
+    <div class="max-w-[96vw] 2xl:max-w-[1680px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <!-- Prev / Counter / Next Buttons -->
+      <div class="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-start">
+        <button id="prevBottomBtn" onclick="prevSlide()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-100 hover:bg-navy-900 text-slate-800 hover:text-white border border-slate-300 transition disabled:opacity-40 disabled:pointer-events-none">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+          Prev
+        </button>
+
+        <div class="text-center px-3">
+          <span id="slideCounterText" class="font-display text-sm sm:text-base font-extrabold text-slate-900">
+            Card 1 of 13
+          </span>
+          <span class="hidden md:inline text-xs text-slate-400 ml-2">
+            (Use ← → keys or Space)
+          </span>
+        </div>
+
+        <button id="nextBottomBtn" onclick="nextSlide()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-bold bg-navy-900 hover:bg-teal-700 text-white shadow-sm transition disabled:opacity-40 disabled:pointer-events-none">
+          Next
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+
+      <!-- Interactive Numbered Slide Strip -->
+      <div id="slideDotsContainer" class="flex items-center gap-1.5 overflow-x-auto max-w-full py-1 px-1">
+        <!-- Numbered pills populated dynamically -->
+      </div>
+    </div>
+  </footer>
+
+  <!-- Goal-Wise Yearly Cards Section (One Goal Card at a Time) -->
+  <section id="goalWiseTablesSection" class="max-w-[96vw] 2xl:max-w-[1680px] w-full mx-auto px-3 sm:px-6 lg:px-8 py-8 sm:py-10 no-print">
+    <div class="bg-white rounded-3xl border border-slate-300/90 shadow-xl overflow-hidden">
+      <!-- Section Header & Year Tabs -->
+      <div class="bg-navy-900 text-white px-6 sm:px-10 py-6 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-md text-xs font-extrabold uppercase tracking-wider bg-teal-500/20 text-teal-300 border border-teal-500/30 mb-2">
+            Goal-Wise Card Deck
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white">
+            Goal-Wise Yearly Cards (2023–24, 2024–25 & 2025–26)
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1">
+            Viewing one Goal card at a time. Click any metric row inside the Goal card to load it in the Hero Stage above.
+          </p>
+        </div>
+
+        <!-- Table Year Tabs -->
+        <div class="inline-flex flex-wrap p-1.5 rounded-2xl bg-slate-800 border border-slate-700 gap-1.5 self-start xl:self-center">
+          <button id="tableTab-2324" onclick="switchTableYear('2324')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition tab-btn-active">
+            2023–24
+          </button>
+          <button id="tableTab-2425" onclick="switchTableYear('2425')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition">
+            2024–25
+          </button>
+          <button id="tableTab-2526" onclick="switchTableYear('2526')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition">
+            2025–26
+          </button>
+          <button id="tableTab-all" onclick="switchTableYear('all')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition">
+            All 3 Years Side-by-Side
+          </button>
+        </div>
+      </div>
+
+      <!-- Active Single Goal Card Container -->
+      <div id="goalWiseTableBody" class="p-5 sm:p-8 lg:p-10 bg-slate-100/80">
+        <!-- Rendered dynamically via JS (1 Goal Card at a time) -->
+      </div>
+
+      <!-- Goal Card Navigation Footer -->
+      <div class="bg-white border-t border-slate-300 px-6 sm:px-10 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-start">
+          <button id="prevGoalBtn" onclick="prevGoalCard()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold bg-slate-100 hover:bg-navy-900 text-slate-800 hover:text-white border border-slate-300 transition disabled:opacity-40 disabled:pointer-events-none">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+            Prev Goal
+          </button>
+
+          <span id="goalCounterText" class="font-display text-sm sm:text-base font-extrabold text-slate-900 px-3">
+            Goal 1 of 3
+          </span>
+
+          <button id="nextGoalBtn" onclick="nextGoalCard()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold bg-navy-900 hover:bg-teal-700 text-white shadow-sm transition disabled:opacity-40 disabled:pointer-events-none">
+            Next Goal
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+
+        <!-- Goal Jump Pills -->
+        <div id="goalJumpPills" class="flex flex-wrap items-center gap-2">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // =========================================================================
+    // 1. MASTER DATASET (SUB THEME 4.1 & 4.2 ACROSS 2023-24, 2024-25, 2025-26)
+    // =========================================================================
+    const ALL_SLIDES = [
+      // SUB THEME 4.1 — GOAL 1: SDGs in curriculum, teaching and research
+      {
+        num: 1,
+        code: '4.1.1',
+        theme: '4.1',
+        subThemeTitle: 'Sub Theme 4.1: Sustainable Development Goals (SDG)',
+        goalTitle: 'GOAL 1: SDGs in Curriculum, Teaching and Research',
+        indicator: 'Number of student projects/research projects, Ph.Ds addressing the Sustainable Development Goals.',
+        guideline: 'Enter the total number of projects',
+        type: 'numeric',
+        unit: 'count',
+        y2324: { planned: 20, achieved: 14 },
+        y2425: { planned: 0, achieved: null },
+        y2526: { planned: 30, achieved: 100, note: 'Vision 2030 Target' }
+      },
+      {
+        num: 2,
+        code: '4.1.2',
+        theme: '4.1',
+        subThemeTitle: 'Sub Theme 4.1: Sustainable Development Goals (SDG)',
+        goalTitle: 'GOAL 1: SDGs in Curriculum, Teaching and Research',
+        indicator: 'Percentage of inclusion of Sustainable Development Goals in the curriculum (Vision 2030)',
+        guideline: 'Enter the percentage of SDG related courses',
+        type: 'numeric',
+        unit: 'percent',
+        y2324: { planned: 5, achieved: 5 },
+        y2425: { planned: 0, achieved: null },
+        y2526: { planned: 10, achieved: 10, note: 'Vision 2030 Target' }
+      },
+      {
+        num: 3,
+        code: '4.1.3',
+        theme: '4.1',
+        subThemeTitle: 'Sub Theme 4.1: Sustainable Development Goals (SDG)',
+        goalTitle: 'GOAL 1: SDGs in Curriculum, Teaching and Research',
+        indicator: 'Number of Faculty research/collaborative research publications focusing on sustainable development goals',
+        guideline: 'Enter the number of research articles',
+        type: 'numeric',
+        unit: 'count',
+        y2324: { planned: 5, achieved: 5 },
+        y2425: { planned: 0, achieved: null },
+        y2526: { planned: 5, achieved: 10, note: 'Annual Benchmark' }
+      },
+
+      // SUB THEME 4.1 — GOAL 2: Collaboration and extension / outreach activities for SDGs
+      {
+        num: 4,
+        code: '4.1.4',
+        theme: '4.1',
+        subThemeTitle: 'Sub Theme 4.1: Sustainable Development Goals (SDG)',
+        goalTitle: 'GOAL 2: Collaboration and Extension / Outreach Activities for SDGs',
+        indicator: 'Number of Departmental activities, workshops, webinars, seminars, and global conferences on themes aligning with SDGs. (Vision 2030, 10 Priority Areas)',
+        guideline: 'Enter the total number of activities (workshops/webinars/seminars/conference etc)',
+        type: 'numeric',
+        unit: 'count',
+        y2324: { planned: 3, achieved: 3 },
+        y2425: { planned: 10, achieved: 0 },
+        y2526: { planned: 3, achieved: 4, note: 'Vision 2030, 10 Priority Areas' }
+      },
+      {
+        num: 5,
+        code: '4.1.5',
+        theme: '4.1',
+        subThemeTitle: 'Sub Theme 4.1: Sustainable Development Goals (SDG)',
+        goalTitle: 'GOAL 2: Collaboration and Extension / Outreach Activities for SDGs',
+        indicator: 'Number of collaborations with national and international Bodies focusing on SDGs. (Vision 2030, 10 Priority Areas)',
+        guideline: 'Enter the total number of collaborations',
+        type: 'numeric',
+        unit: 'count',
+        y2324: { planned: 4, achieved: 4 },
+        y2425: { planned: 1, achieved: 0 },
+        y2526: { planned: 3, achieved: 2, note: 'Vision 2030, 10 Priority Areas' }
+      },
+      {
+        num: 6,
+        code: '4.1.6',
+        theme: '4.1',
+        subThemeTitle: 'Sub Theme 4.1: Sustainable Development Goals (SDG)',
+        goalTitle: 'GOAL 2: Collaboration and Extension / Outreach Activities for SDGs',
+        indicator: 'Number of External funded research projects focusing on SDGs (Vision 2030, 10 Priority Areas)',
+        guideline: 'Enter the number of projects',
+        type: 'numeric',
+        unit: 'count',
+        y2324: { planned: 1, achieved: 0 },
+        y2425: { planned: 2, achieved: 0 },
+        y2526: { planned: 1, achieved: 0, note: 'Vision 2030, 10 Priority Areas' }
+      },
+      {
+        num: 7,
+        code: '4.1.7',
+        theme: '4.1',
+        subThemeTitle: 'Sub Theme 4.1: Sustainable Development Goals (SDG)',
+        goalTitle: 'GOAL 2: Collaboration and Extension / Outreach Activities for SDGs',
+        indicator: 'Number of extension and outreach programmes conducted by the institution with involvement of community.',
+        guideline: 'Enter the number of activities',
+        type: 'numeric',
+        unit: 'count',
+        y2324: { planned: 1, achieved: 2 },
+        y2425: { planned: 2, achieved: 0 },
+        y2526: { planned: 1, achieved: 1, note: 'Community Involvement' }
+      },
+      {
+        num: 8,
+        code: '4.1.8',
+        theme: '4.1',
+        subThemeTitle: 'Sub Theme 4.1: Sustainable Development Goals (SDG)',
+        goalTitle: 'GOAL 2: Collaboration and Extension / Outreach Activities for SDGs',
+        indicator: 'Percentage of students actively participating in societal engagement and volunteering.',
+        guideline: 'Enter the percentage of students, out of the total number of students in the department',
+        type: 'numeric',
+        unit: 'percent',
+        y2324: { planned: 10, achieved: 7 },
+        y2425: { planned: 100, achieved: 0 },
+        y2526: { planned: 20, achieved: 20, note: 'Student Participation Target' }
+      },
+      {
+        num: 9,
+        code: '4.1.9',
+        theme: '4.1',
+        subThemeTitle: 'Sub Theme 4.1: Sustainable Development Goals (SDG)',
+        goalTitle: 'GOAL 2: Collaboration and Extension / Outreach Activities for SDGs',
+        indicator: 'Systems and initiatives instituted in the Department to collaborate and promote activities of Centre for Social Action (CSA)',
+        guideline: 'Enter the number of initiatives',
+        type: 'numeric',
+        unit: 'count',
+        y2324: { planned: 1, achieved: 1 },
+        y2425: { planned: 2, achieved: 0 },
+        y2526: { planned: 2, achieved: 2, note: 'Collaborative Initiatives for CSA' }
+      },
+
+      // SUB THEME 4.2 — Service Learning & Community Engagement
+      {
+        num: 10,
+        code: '4.2.1',
+        theme: '4.2',
+        subThemeTitle: 'Sub Theme 4.2: Service Learning & Community Engagement',
+        goalTitle: 'Curriculum Integration of Service Learning',
+        indicator: 'Percentage of inclusion of service learning based community engagement projects in the curriculum.',
+        guideline: 'Enter the percentage of service-learning project courses included in the curriculum',
+        type: 'numeric',
+        unit: 'percent',
+        y2324: { planned: 5, achieved: 5 },
+        y2425: { planned: 0, achieved: null },
+        y2526: { planned: 20, achieved: 0, note: '20% Project Courses Target' }
+      },
+      {
+        num: 11,
+        code: '4.2.2',
+        theme: '4.2',
+        subThemeTitle: 'Sub Theme 4.2: Service Learning & Community Engagement',
+        goalTitle: 'Academic Programmes with Service Learning',
+        indicator: 'Number of programmes with Service learning components.',
+        guideline: 'Enter the total number of programmes offering service-learning components',
+        type: 'numeric',
+        unit: 'count',
+        y2324: { planned: 2, achieved: 2 },
+        y2425: { planned: 0, achieved: null },
+        y2526: { planned: 2, achieved: 0, note: 'Programmes Target' }
+      },
+      {
+        num: 12,
+        code: '4.2.3',
+        theme: '4.2',
+        subThemeTitle: 'Sub Theme 4.2: Service Learning & Community Engagement',
+        goalTitle: 'Student Enrolment in Service Learning',
+        indicator: 'Percentage of students undertaking Service learning Courses and projects',
+        guideline: 'Enter the percentage of students enrolled in service-learning courses and projects',
+        type: 'numeric',
+        unit: 'percent',
+        y2324: { planned: 30, achieved: 0 },
+        y2425: { planned: 0, achieved: null },
+        y2526: { planned: 30, achieved: 0, note: 'Student Participation Target' }
+      },
+      {
+        num: 13,
+        code: '4.2.4',
+        theme: '4.2',
+        subThemeTitle: 'Sub Theme 4.2: Service Learning & Community Engagement',
+        goalTitle: 'Societal Impact & Case Study Documentation',
+        indicator: 'Impact of Service learning on society',
+        guideline: 'Provide qualitative impact analysis and case study documentation',
+        type: 'qualitative',
+        y2324_verbatim: 'Impact Analysis on activity: "The impact of digital platforms on academics,: It is having a positive impact on Scope however over uses impacted negatively on studies."',
+        y2324_cleaned: 'Impact Analysis: Digital platforms have positively expanded the scope of academic learning; however, excessive usage has negatively affected student study habits.',
+        y2425: { planned: 0, achieved: null },
+        y2526: { planned: 6, achieved: 0, note: 'Case Studies Target' }
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE
+    // =========================================================================
+    let state = {
+      theme: 'all',         // 'all' | '4.1' | '4.2'
+      period: 'compare',    // 'compare' | '2324' | '2425' | '2526'
+      tableYear: '2324',    // '2324' | '2425' | '2526' | 'all'
+      currentIndex: 0,      // Index inside filtered slides array
+      goalIndex: 0,         // Index inside GOAL_GROUPS (0..2)
+      showGuidelines: false,
+      showCleanText: false,
+      presentationMode: false
+    };
+
+    // =========================================================================
+    // 3. FILTERING & NAVIGATION CONTROLLERS
+    // =========================================================================
+    function getFilteredSlides() {
+      if (state.theme === 'all') return ALL_SLIDES;
+      return ALL_SLIDES.filter(s => s.theme === state.theme);
+    }
+
+    function switchTheme(themeKey) {
+      state.theme = themeKey;
+      state.currentIndex = 0;
+
+      ['all', '4.1', '4.2'].forEach(t => {
+        const btn = document.getElementById(`themeTab-${t}`);
+        if (t === themeKey) {
+          btn.classList.add('tab-btn-active');
+          btn.classList.remove('text-slate-300', 'hover:text-white');
+        } else {
+          btn.classList.remove('tab-btn-active');
+          btn.classList.add('text-slate-300', 'hover:text-white');
+        }
+      });
+
+      renderSlide();
+    }
+
+    function switchPeriod(periodKey) {
+      state.period = periodKey;
+
+      ['compare', '2324', '2425', '2526'].forEach(p => {
+        const btn = document.getElementById(`periodTab-${p}`);
+        if (p === periodKey) {
+          btn.classList.add('subtab-active-41');
+          btn.classList.remove('text-slate-300', 'hover:text-white');
+        } else {
+          btn.classList.remove('subtab-active-41');
+          btn.classList.add('text-slate-300', 'hover:text-white');
+        }
+      });
+
+      renderSlide();
+    }
+
+    function prevSlide() {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        renderSlide();
+      }
+    }
+
+    function nextSlide() {
+      const slides = getFilteredSlides();
+      if (state.currentIndex < slides.length - 1) {
+        state.currentIndex++;
+        renderSlide();
+      }
+    }
+
+    function goToSlide(idx) {
+      const slides = getFilteredSlides();
+      if (idx >= 0 && idx < slides.length) {
+        state.currentIndex = idx;
+        renderSlide();
+      }
+    }
+
+    function toggleGuidelines() {
+      state.showGuidelines = !state.showGuidelines;
+      const btnText = document.getElementById('guideBtnText');
+      const btn = document.getElementById('toggleGuideBtn');
+      if (btnText) btnText.textContent = state.showGuidelines ? 'Guidelines: On' : 'Guidelines: Off';
+      if (btn) {
+        if (state.showGuidelines) {
+          btn.classList.add('bg-teal-900', 'border-teal-500', 'text-teal-200');
+        } else {
+          btn.classList.remove('bg-teal-900', 'border-teal-500', 'text-teal-200');
+        }
+      }
+      renderSlide();
+    }
+
+    function toggleCleanText() {
+      state.showCleanText = !state.showCleanText;
+      renderSlide();
+      renderGoalWiseTables();
+    }
+
+    function switchTableYear(year) {
+      state.tableYear = year;
+      ['2324', '2425', '2526', 'all'].forEach(y => {
+        const btn = document.getElementById(`tableTab-${y}`);
+        if (y === year) {
+          btn.classList.add('tab-btn-active');
+          btn.classList.remove('text-slate-300', 'hover:text-white');
+        } else {
+          btn.classList.remove('tab-btn-active');
+          btn.classList.add('text-slate-300', 'hover:text-white');
+        }
+      });
+      renderGoalWiseTables();
+    }
+
+    function jumpToCardFromTable(cardNum) {
+      if (state.theme !== 'all') {
+        switchTheme('all');
+      }
+      const slides = getFilteredSlides();
+      const targetIdx = slides.findIndex(s => s.num === cardNum);
+      if (targetIdx !== -1) {
+        state.currentIndex = targetIdx;
+        renderSlide();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function prevGoalCard() {
+      if (state.goalIndex > 0) {
+        state.goalIndex--;
+        renderGoalWiseTables();
+      }
+    }
+
+    function nextGoalCard() {
+      if (state.goalIndex < GOAL_GROUPS.length - 1) {
+        state.goalIndex++;
+        renderGoalWiseTables();
+      }
+    }
+
+    function goToGoalCard(idx) {
+      if (idx >= 0 && idx < GOAL_GROUPS.length) {
+        state.goalIndex = idx;
+        renderGoalWiseTables();
+      }
+    }
+
+    function togglePresentationMode() {
+      state.presentationMode = !state.presentationMode;
+      document.body.classList.toggle('presentation-mode', state.presentationMode);
+      const exitBtn = document.getElementById('exitPresentationBtn');
+      if (exitBtn) exitBtn.classList.toggle('hidden', !state.presentationMode);
+    }
+
+    // Keyboard Shortcuts
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        prevSlide();
+      } else if (e.key.toLowerCase() === 'f') {
+        togglePresentationMode();
+      } else if (e.key === 'Escape' && state.presentationMode) {
+        togglePresentationMode();
+      }
+    });
+
+    // Touch Swipe Support for Mobile/Tablet
+    let touchStartX = 0;
+    document.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    document.addEventListener('touchend', (e) => {
+      const diff = touchStartX - e.changedTouches[0].screenX;
+      if (Math.abs(diff) > 55) {
+        if (diff > 0) nextSlide();
+        else prevSlide();
+      }
+    }, { passive: true });
+
+    // =========================================================================
+    // 4. STATUS BADGE HELPERS
+    // =========================================================================
+    function getPerformanceBadge(planned, achieved, isDark = false) {
+      if (achieved === null || achieved === undefined) {
+        return isDark
+          ? `<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold bg-amber-500/20 text-amber-300 border border-amber-400/30">Achieved Blank</span>`
+          : `<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-900 border border-amber-300">Achieved Blank</span>`;
+      }
+      if (planned === 0 && achieved === 0) {
+        return isDark
+          ? `<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold bg-slate-700 text-slate-200 border border-slate-600">0 Planned / 0 Ach</span>`
+          : `<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold bg-slate-200 text-slate-800 border border-slate-300">0 Planned / 0 Ach</span>`;
+      }
+      if (achieved === 0) {
+        return isDark
+          ? `<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold bg-rose-500/20 text-rose-200 border border-rose-400/30">0% Achieved</span>`
+          : `<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold bg-rose-100 text-rose-800 border border-rose-200">0% Achieved</span>`;
+      }
+      if (achieved > planned) {
+        return isDark
+          ? `<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/25 text-emerald-200 border border-emerald-400/40">Exceeded (+${achieved - planned})</span>`
+          : `<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-900 border border-emerald-300">Exceeded (+${achieved - planned})</span>`;
+      }
+      if (achieved === planned) {
+        return isDark
+          ? `<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold bg-teal-500/25 text-teal-200 border border-teal-400/40">100% Met</span>`
+          : `<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold bg-teal-100 text-teal-900 border border-teal-200">100% Met</span>`;
+      }
+      const pct = Math.round((achieved / planned) * 100);
+      return isDark
+        ? `<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold bg-amber-500/25 text-amber-200 border border-amber-400/40">${pct}% Met</span>`
+        : `<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-900 border border-amber-200">${pct}% Met</span>`;
+    }
+
+    function getBadge2324(planned, achieved) {
+      return getPerformanceBadge(planned, achieved, false);
+    }
+
+    function getBadge2425(planned, achieved) {
+      if (planned === 0 && achieved === null) {
+        return `<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-900 border border-amber-300">Planned: 0 | Ach: Blank</span>`;
+      }
+      return getPerformanceBadge(planned, achieved, false);
+    }
+
+    function getBadge2526(planned, achieved, isDark = true) {
+      return getPerformanceBadge(planned, achieved, isDark);
+    }
+
+    // =========================================================================
+    // 5. HERO SINGLE-CARD RENDERER
+    // =========================================================================
+    function renderSlide() {
+      const slides = getFilteredSlides();
+      if (state.currentIndex >= slides.length) state.currentIndex = 0;
+      const card = slides[state.currentIndex];
+      const stage = document.getElementById('activeCardStage');
+      if (!stage || !card) return;
+
+      // Update navigation button states & counter
+      const prevSide = document.getElementById('prevSideBtn');
+      const nextSide = document.getElementById('nextSideBtn');
+      const prevBottom = document.getElementById('prevBottomBtn');
+      const nextBottom = document.getElementById('nextBottomBtn');
+      const counter = document.getElementById('slideCounterText');
+
+      if (prevSide) prevSide.disabled = state.currentIndex === 0;
+      if (nextSide) nextSide.disabled = state.currentIndex === slides.length - 1;
+      if (prevBottom) prevBottom.disabled = state.currentIndex === 0;
+      if (nextBottom) nextBottom.disabled = state.currentIndex === slides.length - 1;
+      if (counter) counter.textContent = `Card ${state.currentIndex + 1} of ${slides.length}`;
+
+      // Render numbered quick-jump pills
+      const dotsContainer = document.getElementById('slideDotsContainer');
+      if (dotsContainer) {
+        dotsContainer.innerHTML = slides.map((s, idx) => {
+          const isCurrent = idx === state.currentIndex;
+          const activeClass = isCurrent
+            ? (s.theme === '4.1' ? 'bg-teal-600 text-white ring-2 ring-teal-300' : 'bg-indigo-600 text-white ring-2 ring-indigo-300')
+            : 'bg-slate-100 text-slate-600 hover:bg-slate-200 border border-slate-300';
+          return `
+            <button onclick="goToSlide(${idx})" title="${s.code}: ${s.indicator}" class="w-8 h-8 rounded-lg text-xs font-extrabold transition shrink-0 ${activeClass}">
+              ${idx + 1}
+            </button>
+          `;
+        }).join('');
+      }
+
+      const headerBg = card.theme === '4.1'
+        ? 'bg-gradient-to-r from-navy-900 via-navy-800 to-teal-900'
+        : 'bg-gradient-to-r from-navy-900 via-indigo-950 to-indigo-900';
+      const badgeColor = card.theme === '4.1'
+        ? 'bg-teal-400/20 text-teal-200 border-teal-400/30'
+        : 'bg-indigo-400/20 text-indigo-200 border-indigo-400/30';
+
+      const guidelineHtml = state.showGuidelines ? `
+        <div class="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 border border-white/15 text-xs sm:text-sm text-teal-200">
+          <svg class="w-4 h-4 shrink-0 text-teal-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span><strong>Entry Guideline:</strong> ${card.guideline}</span>
+        </div>
+      ` : '';
+
+      const bodyHtml = card.type === 'qualitative'
+        ? renderQualitativeCardBody(card)
+        : renderNumericCardBody(card);
+
+      stage.innerHTML = `
+        <article class="slide-animate bg-white rounded-3xl border border-slate-300/90 shadow-2xl overflow-hidden">
+          <div class="${headerBg} text-white px-6 sm:px-10 py-6 sm:py-8">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-3 py-1 rounded-lg font-mono text-xs sm:text-sm font-extrabold border ${badgeColor}">
+                  ${card.code}
+                </span>
+                <span class="text-xs sm:text-sm font-bold text-slate-300">
+                  ${card.subThemeTitle}
+                </span>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-white/10 text-white border border-white/15">
+                ${card.goalTitle}
+              </span>
+            </div>
+
+            <h1 class="font-display text-xl sm:text-3xl lg:text-4xl font-extrabold text-white leading-tight">
+              ${card.indicator}
+            </h1>
+            ${guidelineHtml}
+          </div>
+
+          ${bodyHtml}
+        </article>
+      `;
+
+      renderGoalWiseTables();
+    }
+
+    // =========================================================================
+    // 6. NUMERIC CARD BODY RENDERER (3-YEAR COMPARE OR SINGLE YEAR)
+    // =========================================================================
+    function renderNumericCardBody(card) {
+      const suffix = card.unit === 'percent' ? '%' : '';
+      const yearKey = state.period;
+
+      if (yearKey === 'compare') {
+        const is2425AchBlank = card.y2425.achieved === null;
+        const ach2324Cls = card.y2324.achieved === 0
+          ? 'text-rose-600'
+          : (card.y2324.achieved >= card.y2324.planned ? 'text-emerald-700' : 'text-amber-700');
+
+        const ach2526Cls = card.y2526.achieved === 0
+          ? 'text-rose-400'
+          : (card.y2526.achieved >= card.y2526.planned ? 'text-emerald-300' : 'text-amber-300');
+
+        const maxVal = Math.max(
+          card.y2324.planned || 0,
+          card.y2324.achieved || 0,
+          card.y2425.planned || 0,
+          card.y2425.achieved || 0,
+          card.y2526.planned || 0,
+          card.y2526.achieved || 0,
+          1
+        );
+        const w2324 = Math.min(100, Math.round(((card.y2324.achieved || 0) / maxVal) * 100));
+        const w2425 = is2425AchBlank ? 0 : Math.min(100, Math.round(((card.y2425.achieved || 0) / maxVal) * 100));
+        const w2526 = Math.min(100, Math.round(((card.y2526.achieved || 0) / maxVal) * 100));
+
+        return `
+          <div class="p-6 sm:p-10">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-7">
+              <!-- 2023-24 Column -->
+              <div class="rounded-2xl bg-slate-50 border-2 border-slate-200 p-6 sm:p-7 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-200">
+                    <span class="font-display text-lg sm:text-xl font-extrabold text-slate-900">2023–24</span>
+                    ${getBadge2324(card.y2324.planned, card.y2324.achieved)}
+                  </div>
+                  <div class="grid grid-cols-2 gap-4 my-6 text-center">
+                    <div class="p-3 rounded-xl bg-white border border-slate-200">
+                      <span class="text-xs font-bold uppercase tracking-wider text-slate-400 block">Planned</span>
+                      <span class="font-display text-3xl sm:text-4xl font-extrabold text-slate-700 mt-1 block">${card.y2324.planned}${suffix}</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-white border border-slate-200">
+                      <span class="text-xs font-bold uppercase tracking-wider text-slate-400 block">Achieved</span>
+                      <span class="font-display text-3xl sm:text-4xl font-extrabold ${ach2324Cls} mt-1 block">${card.y2324.achieved}${suffix}</span>
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                    <div class="h-full bg-teal-600 rounded-full" style="width: ${w2324}%"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 2024-25 Column -->
+              <div class="rounded-2xl ${is2425AchBlank ? 'bg-amber-50/70 border-2 border-amber-200' : 'bg-slate-50 border-2 border-slate-200'} p-6 sm:p-7 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between gap-2 pb-3 border-b ${is2425AchBlank ? 'border-amber-200' : 'border-slate-200'}">
+                    <span class="font-display text-lg sm:text-xl font-extrabold text-slate-900">2024–25</span>
+                    ${getBadge2425(card.y2425.planned, card.y2425.achieved)}
+                  </div>
+                  <div class="grid grid-cols-2 gap-4 my-6 text-center">
+                    <div class="p-3 rounded-xl bg-white border ${is2425AchBlank ? 'border-amber-200' : 'border-slate-200'}">
+                      <span class="text-xs font-bold uppercase tracking-wider text-slate-400 block">Planned</span>
+                      <span class="font-display text-3xl sm:text-4xl font-extrabold text-slate-700 mt-1 block">${card.y2425.planned}${suffix}</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-white border ${is2425AchBlank ? 'border-amber-200' : 'border-rose-200'}">
+                      <span class="text-xs font-bold uppercase tracking-wider ${is2425AchBlank ? 'text-amber-600' : 'text-rose-500'} block">Achieved</span>
+                      <span class="font-display text-3xl sm:text-4xl font-extrabold ${is2425AchBlank ? 'text-amber-600' : 'text-rose-600'} mt-1 block">${is2425AchBlank ? '—' : card.y2425.achieved + suffix}</span>
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                    <div class="h-full bg-amber-500 rounded-full" style="width: ${w2425}%"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 2025-26 Column -->
+              <div class="rounded-2xl bg-navy-900 text-white p-6 sm:p-7 flex flex-col justify-between shadow-lg">
+                <div>
+                  <div class="flex items-center justify-between gap-2 pb-3 border-b border-white/15">
+                    <span class="font-display text-lg sm:text-xl font-extrabold text-teal-300">2025–26</span>
+                    ${getBadge2526(card.y2526.planned, card.y2526.achieved, true)}
+                  </div>
+                  <div class="grid grid-cols-2 gap-4 my-6 text-center">
+                    <div class="p-3 rounded-xl bg-white/10 border border-white/15">
+                      <span class="text-xs font-bold uppercase tracking-wider text-slate-300 block">Planned</span>
+                      <span class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-1 block">${card.y2526.planned}${suffix}</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-white/10 border border-white/15">
+                      <span class="text-xs font-bold uppercase tracking-wider text-teal-300 block">Achieved</span>
+                      <span class="font-display text-3xl sm:text-4xl font-extrabold ${ach2526Cls} mt-1 block">${card.y2526.achieved}${suffix}</span>
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  <div class="w-full h-2.5 bg-slate-700 rounded-full overflow-hidden">
+                    <div class="h-full bg-teal-400 rounded-full" style="width: ${w2526}%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (yearKey === '2324') {
+        const achColor = card.y2324.achieved === 0
+          ? 'text-rose-600'
+          : (card.y2324.achieved >= card.y2324.planned ? 'text-emerald-700' : 'text-amber-700');
+
+        return `
+          <div class="p-8 sm:p-12">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+              <span class="font-display text-xl sm:text-2xl font-extrabold text-slate-800">Academic Year 2023–24 Performance</span>
+              ${getBadge2324(card.y2324.planned, card.y2324.achieved)}
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div class="rounded-2xl bg-slate-50 border-2 border-slate-200 p-8 text-center">
+                <p class="text-sm font-bold uppercase tracking-wider text-slate-500">2023–24 Planned</p>
+                <p class="font-display text-6xl sm:text-7xl font-extrabold text-slate-800 mt-3">${card.y2324.planned}${suffix}</p>
+              </div>
+              <div class="rounded-2xl bg-teal-50/70 border-2 border-teal-200 p-8 text-center">
+                <p class="text-sm font-bold uppercase tracking-wider text-teal-800">2023–24 Achieved</p>
+                <p class="font-display text-6xl sm:text-7xl font-extrabold ${achColor} mt-3">${card.y2324.achieved}${suffix}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (yearKey === '2425') {
+        const isAchBlank = card.y2425.achieved === null;
+        return `
+          <div class="p-8 sm:p-12">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+              <span class="font-display text-xl sm:text-2xl font-extrabold text-slate-800">Academic Year 2024–25 Performance</span>
+              ${getBadge2425(card.y2425.planned, card.y2425.achieved)}
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div class="rounded-2xl bg-slate-50 border-2 border-slate-200 p-8 text-center">
+                <p class="text-sm font-bold uppercase tracking-wider text-slate-500">2024–25 Planned</p>
+                <p class="font-display text-6xl sm:text-7xl font-extrabold text-slate-800 mt-3">${card.y2425.planned}${suffix}</p>
+              </div>
+              <div class="rounded-2xl ${isAchBlank ? 'bg-amber-50/70 border-2 border-amber-200' : 'bg-rose-50/70 border-2 border-rose-200'} p-8 text-center">
+                <p class="text-sm font-bold uppercase tracking-wider ${isAchBlank ? 'text-amber-800' : 'text-rose-700'}">2024–25 Achieved</p>
+                <p class="font-display text-6xl sm:text-7xl font-extrabold ${isAchBlank ? 'text-amber-600' : 'text-rose-600'} mt-3">${isAchBlank ? '—' : card.y2425.achieved + suffix}</p>
+                ${isAchBlank ? '<p class="text-xs font-semibold text-amber-800 mt-2">Achieved cell left blank in 2024–25 report</p>' : ''}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // 2025-26 Single Year View
+      const ach2526SingleCls = card.y2526.achieved === 0
+        ? 'text-rose-400'
+        : (card.y2526.achieved >= card.y2526.planned ? 'text-emerald-300' : 'text-amber-300');
+
+      return `
+        <div class="p-8 sm:p-12">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <span class="font-display text-xl sm:text-2xl font-extrabold text-slate-800">Academic Year 2025–26 Performance</span>
+            ${getBadge2526(card.y2526.planned, card.y2526.achieved, false)}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div class="rounded-2xl bg-slate-50 border-2 border-slate-200 p-8 text-center">
+              <p class="text-sm font-bold uppercase tracking-wider text-slate-500">2025–26 Planned</p>
+              <p class="font-display text-6xl sm:text-7xl font-extrabold text-slate-800 mt-3">${card.y2526.planned}${suffix}</p>
+            </div>
+            <div class="rounded-2xl bg-navy-900 text-white p-8 text-center shadow-lg">
+              <p class="text-sm font-bold uppercase tracking-wider text-teal-300">2025–26 Achieved</p>
+              <p class="font-display text-6xl sm:text-7xl font-extrabold ${ach2526SingleCls} mt-3">${card.y2526.achieved}${suffix}</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 7. QUALITATIVE CARD BODY RENDERER (CARD 13: IMPACT OF SERVICE LEARNING)
+    // =========================================================================
+    function renderQualitativeCardBody(card) {
+      const qText = state.showCleanText ? card.y2324_cleaned : card.y2324_verbatim;
+      return `
+        <div class="p-6 sm:p-10">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+            <!-- 2023-24 -->
+            <div class="rounded-2xl bg-slate-50 border-2 border-slate-200 p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-200">
+                  <span class="font-display text-lg font-extrabold text-slate-800">2023–24</span>
+                  <button onclick="toggleCleanText()" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 transition">
+                    ${state.showCleanText ? 'Show Original' : 'Clean Grammar'}
+                  </button>
+                </div>
+                <p class="text-sm sm:text-base text-slate-800 leading-relaxed mt-4 italic">
+                  ${qText}
+                </p>
+              </div>
+              <p class="text-xs font-semibold text-amber-700 mt-4 pt-3 border-t border-slate-200">
+                Audit Note: Mentions digital platforms rather than CSA community impact.
+              </p>
+            </div>
+
+            <!-- 2024-25 -->
+            <div class="rounded-2xl bg-amber-50/70 border-2 border-amber-200 p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 pb-3 border-b border-amber-200">
+                  <span class="font-display text-lg font-extrabold text-slate-800">2024–25</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-200 text-amber-900">Planned: 0 | Ach: Blank</span>
+                </div>
+                <div class="grid grid-cols-2 gap-3 my-6 text-center">
+                  <div class="p-3 rounded-xl bg-white border border-amber-200">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-400 block">Planned</span>
+                    <span class="font-display text-3xl font-extrabold text-slate-700 mt-1 block">${card.y2425.planned}</span>
+                  </div>
+                  <div class="p-3 rounded-xl bg-white border border-amber-200">
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-600 block">Achieved</span>
+                    <span class="font-display text-3xl font-extrabold text-amber-600 mt-1 block">—</span>
+                  </div>
+                </div>
+                <p class="text-xs font-semibold text-amber-900 text-center">Planned: 0; Achieved cell left blank for 2024–25.</p>
+              </div>
+            </div>
+
+            <!-- 2025-26 -->
+            <div class="rounded-2xl bg-navy-900 text-white p-6 flex flex-col justify-between shadow-md">
+              <div>
+                <div class="flex items-center justify-between gap-2 pb-3 border-b border-white/15">
+                  <span class="font-display text-lg font-extrabold text-teal-300">2025–26</span>
+                  ${getBadge2526(card.y2526.planned, card.y2526.achieved, true)}
+                </div>
+                <div class="grid grid-cols-2 gap-3 my-6 text-center">
+                  <div class="p-3 rounded-xl bg-white/10 border border-white/15">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-300 block">Planned</span>
+                    <span class="font-display text-3xl font-extrabold text-white mt-1 block">${card.y2526.planned}</span>
+                  </div>
+                  <div class="p-3 rounded-xl bg-white/10 border border-white/15">
+                    <span class="text-xs font-bold uppercase tracking-wider text-teal-300 block">Achieved</span>
+                    <span class="font-display text-3xl font-extrabold text-rose-400 mt-1 block">${card.y2526.achieved}</span>
+                  </div>
+                </div>
+                <p class="text-xs text-slate-300 text-center">6 case studies planned; 0 achieved.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 8. GOAL-WISE YEARLY REFERENCE CARDS RENDERER (ONE GOAL CARD AT A TIME)
+    // =========================================================================
+    const GOAL_GROUPS = [
+      {
+        id: 'goal-1',
+        shortLabel: '4.1 • Goal 1 (SDGs in Curriculum & Research)',
+        title: 'Sub Theme 4.1 — GOAL 1: SDGs in Curriculum, Teaching and Research',
+        bannerClass: 'bg-teal-800 text-white',
+        cardNums: [1, 2, 3]
+      },
+      {
+        id: 'goal-2',
+        shortLabel: '4.1 • Goal 2 (Collaboration & Outreach)',
+        title: 'Sub Theme 4.1 — GOAL 2: Collaboration and Extension / Outreach Activities for SDGs',
+        bannerClass: 'bg-navy-900 text-white',
+        cardNums: [4, 5, 6, 7, 8, 9]
+      },
+      {
+        id: 'sub-42',
+        shortLabel: '4.2 • Service Learning & CSA',
+        title: 'Sub Theme 4.2 — Service Learning & Community Engagement',
+        bannerClass: 'bg-indigo-800 text-white',
+        cardNums: [10, 11, 12, 13]
+      }
+    ];
+
+    function renderGoalWiseTables() {
+      const container = document.getElementById('goalWiseTableBody');
+      if (!container) return;
+
+      const filteredSlides = getFilteredSlides();
+      const activeCard = filteredSlides[state.currentIndex];
+      const activeCardNum = activeCard ? activeCard.num : null;
+      const yr = state.tableYear;
+
+      // Update Prev / Next Goal buttons & counter
+      const prevGoalBtn = document.getElementById('prevGoalBtn');
+      const nextGoalBtn = document.getElementById('nextGoalBtn');
+      const goalCounterText = document.getElementById('goalCounterText');
+      const goalJumpPills = document.getElementById('goalJumpPills');
+
+      if (prevGoalBtn) prevGoalBtn.disabled = state.goalIndex === 0;
+      if (nextGoalBtn) nextGoalBtn.disabled = state.goalIndex === GOAL_GROUPS.length - 1;
+      if (goalCounterText) {
+        goalCounterText.textContent = `Goal Card ${state.goalIndex + 1} of ${GOAL_GROUPS.length}`;
+      }
+      if (goalJumpPills) {
+        goalJumpPills.innerHTML = GOAL_GROUPS.map((g, idx) => {
+          const isCurrent = idx === state.goalIndex;
+          const pillCls = isCurrent
+            ? 'bg-teal-600 text-white shadow-sm ring-2 ring-teal-300'
+            : 'bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-300';
+          return `
+            <button onclick="goToGoalCard(${idx})" class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition ${pillCls}">
+              ${g.shortLabel}
+            </button>
+          `;
+        }).join('');
+      }
+
+      // Render ONLY the currently selected Goal Card
+      const group = GOAL_GROUPS[state.goalIndex];
+      const items = group.cardNums.map(num => ALL_SLIDES.find(s => s.num === num));
+
+      // Column headers inside the Goal Card
+      let headerColsHtml = '';
+      if (yr === '2324') {
+        headerColsHtml = `
+          <div class="hidden md:grid md:grid-cols-12 gap-4 px-6 py-3.5 bg-slate-100 border-b border-slate-300 text-xs font-extrabold uppercase tracking-wider text-slate-600">
+            <div class="col-span-1">Code</div>
+            <div class="col-span-6">Performance Indicator</div>
+            <div class="col-span-2 text-center">2023–24 Planned</div>
+            <div class="col-span-2 text-center">2023–24 Achieved</div>
+            <div class="col-span-1 text-center">Status</div>
+          </div>
+        `;
+      } else if (yr === '2425') {
+        headerColsHtml = `
+          <div class="hidden md:grid md:grid-cols-12 gap-4 px-6 py-3.5 bg-slate-100 border-b border-slate-300 text-xs font-extrabold uppercase tracking-wider text-slate-600">
+            <div class="col-span-1">Code</div>
+            <div class="col-span-6">Performance Indicator</div>
+            <div class="col-span-2 text-center">2024–25 Planned</div>
+            <div class="col-span-1 text-center">Achieved</div>
+            <div class="col-span-2 text-center">Status</div>
+          </div>
+        `;
+      } else if (yr === '2526') {
+        headerColsHtml = `
+          <div class="hidden md:grid md:grid-cols-12 gap-4 px-6 py-3.5 bg-slate-100 border-b border-slate-300 text-xs font-extrabold uppercase tracking-wider text-slate-600">
+            <div class="col-span-1">Code</div>
+            <div class="col-span-6">Performance Indicator</div>
+            <div class="col-span-2 text-center">2025–26 Planned</div>
+            <div class="col-span-1 text-center">Achieved</div>
+            <div class="col-span-2 text-center">Status</div>
+          </div>
+        `;
+      } else {
+        headerColsHtml = `
+          <div class="hidden lg:grid lg:grid-cols-12 gap-4 px-6 py-3.5 bg-slate-100 border-b border-slate-300 text-xs font-extrabold uppercase tracking-wider text-slate-600">
+            <div class="col-span-1">Code</div>
+            <div class="col-span-5">Performance Indicator</div>
+            <div class="col-span-2 text-center text-teal-900">2023–24 (Plan → Ach)</div>
+            <div class="col-span-2 text-center text-amber-900">2024–25 (Plan → Ach)</div>
+            <div class="col-span-2 text-center text-indigo-900">2025–26 (Plan → Ach)</div>
+          </div>
+        `;
+      }
+
+      const cardsRowsHtml = items.map(item => {
+        const isActive = item.num === activeCardNum;
+        const suffix = item.unit === 'percent' ? '%' : '';
+        const rowHighlight = isActive
+          ? 'bg-teal-50/90 ring-2 ring-inset ring-teal-500'
+          : 'bg-white hover:bg-slate-50';
+
+        if (yr === '2324') {
+          if (item.type === 'qualitative') {
+            const qText = state.showCleanText ? item.y2324_cleaned : item.y2324_verbatim;
+            return `
+              <div onclick="jumpToCardFromTable(${item.num})" class="cursor-pointer px-6 py-5 transition ${rowHighlight}">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+                  <div class="md:col-span-1 font-mono text-sm font-extrabold text-slate-700">${item.code}</div>
+                  <div class="md:col-span-6">
+                    <p class="text-base sm:text-lg font-bold text-slate-900">${item.indicator}</p>
+                    <p class="mt-2 p-3.5 rounded-xl bg-slate-100 border border-slate-200 text-sm text-slate-800 italic">${qText}</p>
+                  </div>
+                  <div class="md:col-span-2 text-center text-xs font-bold text-slate-500">Qualitative</div>
+                  <div class="md:col-span-2 text-center text-xs font-bold text-slate-700">Recorded</div>
+                  <div class="md:col-span-1 text-center">
+                    <button type="button" onclick="event.stopPropagation(); toggleCleanText();" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 transition">
+                      ${state.showCleanText ? 'Original' : 'Clean'}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            `;
+          }
+
+          const achColor = item.y2324.achieved === 0
+            ? 'text-rose-600'
+            : (item.y2324.achieved >= item.y2324.planned ? 'text-emerald-700' : 'text-amber-700');
+
+          return `
+            <div onclick="jumpToCardFromTable(${item.num})" class="cursor-pointer px-6 py-5 transition ${rowHighlight}">
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+                <div class="md:col-span-1 font-mono text-sm font-extrabold text-slate-700">${item.code}</div>
+                <div class="md:col-span-6 text-base sm:text-lg font-bold text-slate-900">${item.indicator}</div>
+                <div class="md:col-span-2 text-center">
+                  <span class="md:hidden text-xs font-bold uppercase text-slate-400 block">Planned</span>
+                  <span class="font-display text-2xl sm:text-3xl font-extrabold text-slate-700">${item.y2324.planned}${suffix}</span>
+                </div>
+                <div class="md:col-span-2 text-center">
+                  <span class="md:hidden text-xs font-bold uppercase text-slate-400 block">Achieved</span>
+                  <span class="font-display text-2xl sm:text-3xl font-extrabold ${achColor}">${item.y2324.achieved}${suffix}</span>
+                </div>
+                <div class="md:col-span-1 text-center">${getBadge2324(item.y2324.planned, item.y2324.achieved)}</div>
+              </div>
+            </div>
+          `;
+        }
+
+        if (yr === '2425') {
+          const isAchBlank = item.y2425.achieved === null;
+          return `
+            <div onclick="jumpToCardFromTable(${item.num})" class="cursor-pointer px-6 py-5 transition ${rowHighlight}">
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+                <div class="md:col-span-1 font-mono text-sm font-extrabold text-slate-700">${item.code}</div>
+                <div class="md:col-span-6 text-base sm:text-lg font-bold text-slate-900">${item.indicator}</div>
+                <div class="md:col-span-2 text-center">
+                  <span class="md:hidden text-xs font-bold uppercase text-slate-400 block">Planned</span>
+                  <span class="font-display text-2xl sm:text-3xl font-extrabold text-slate-700">
+                    ${item.y2425.planned}${suffix}
+                  </span>
+                </div>
+                <div class="md:col-span-1 text-center">
+                  <span class="md:hidden text-xs font-bold uppercase text-slate-400 block">Achieved</span>
+                  <span class="font-display text-2xl sm:text-3xl font-extrabold ${isAchBlank ? 'text-amber-600' : 'text-rose-600'}">
+                    ${isAchBlank ? '—' : item.y2425.achieved + suffix}
+                  </span>
+                </div>
+                <div class="md:col-span-2 text-center">${getBadge2425(item.y2425.planned, item.y2425.achieved)}</div>
+              </div>
+            </div>
+          `;
+        }
+
+        if (yr === '2526') {
+          const ach2526RowCls = item.y2526.achieved === 0
+            ? 'text-rose-600'
+            : (item.y2526.achieved >= item.y2526.planned ? 'text-emerald-700' : 'text-amber-700');
+
+          return `
+            <div onclick="jumpToCardFromTable(${item.num})" class="cursor-pointer px-6 py-5 transition ${rowHighlight}">
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+                <div class="md:col-span-1 font-mono text-sm font-extrabold text-slate-700">${item.code}</div>
+                <div class="md:col-span-6 text-base sm:text-lg font-bold text-slate-900">${item.indicator}</div>
+                <div class="md:col-span-2 text-center">
+                  <span class="md:hidden text-xs font-bold uppercase text-slate-400 block">Planned</span>
+                  <span class="font-display text-2xl sm:text-3xl font-extrabold text-slate-700">${item.y2526.planned}${suffix}</span>
+                </div>
+                <div class="md:col-span-1 text-center">
+                  <span class="md:hidden text-xs font-bold uppercase text-slate-400 block">Achieved</span>
+                  <span class="font-display text-2xl sm:text-3xl font-extrabold ${ach2526RowCls}">${item.y2526.achieved}${suffix}</span>
+                </div>
+                <div class="md:col-span-2 text-center">${getBadge2526(item.y2526.planned, item.y2526.achieved, false)}</div>
+              </div>
+            </div>
+          `;
+        }
+
+        // ALL 3 YEARS SIDE-BY-SIDE VIEW
+        if (item.type === 'qualitative') {
+          const qText = state.showCleanText ? item.y2324_cleaned : item.y2324_verbatim;
+          return `
+            <div onclick="jumpToCardFromTable(${item.num})" class="cursor-pointer px-6 py-5 transition ${rowHighlight}">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+                <div class="lg:col-span-1 font-mono text-sm font-extrabold text-slate-700">${item.code}</div>
+                <div class="lg:col-span-5 text-base sm:text-lg font-bold text-slate-900">${item.indicator}</div>
+                <div class="lg:col-span-2 p-3 rounded-xl bg-teal-50/70 border border-teal-200 text-xs text-slate-800 italic">
+                  ${qText}
+                </div>
+                <div class="lg:col-span-2 py-2.5 px-3 rounded-xl bg-amber-50/70 border border-amber-200/80 text-center">
+                  <span class="lg:hidden text-[11px] font-bold uppercase text-amber-800 block">2024–25</span>
+                  <span class="font-display text-xl sm:text-2xl font-extrabold text-slate-600">${item.y2425.planned}</span>
+                  <span class="mx-1.5 text-slate-400">→</span>
+                  <span class="font-display text-xl sm:text-2xl font-extrabold text-amber-600">—</span>
+                </div>
+                <div class="lg:col-span-2 py-2.5 px-3 rounded-xl bg-indigo-50/80 border border-indigo-200/80 text-center">
+                  <span class="lg:hidden text-[11px] font-bold uppercase text-indigo-800 block">2025–26</span>
+                  <span class="font-display text-xl sm:text-2xl font-extrabold text-slate-600">${item.y2526.planned}</span>
+                  <span class="mx-1.5 text-slate-400">→</span>
+                  <span class="font-display text-xl sm:text-2xl font-extrabold text-rose-600">${item.y2526.achieved}</span>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        const is2425AchBlank = item.y2425.achieved === null;
+        const ach2324Cls = item.y2324.achieved === 0
+          ? 'text-rose-600'
+          : (item.y2324.achieved >= item.y2324.planned ? 'text-emerald-700' : 'text-amber-700');
+
+        const ach2526SideCls = item.y2526.achieved === 0
+          ? 'text-rose-600'
+          : (item.y2526.achieved >= item.y2526.planned ? 'text-emerald-700' : 'text-amber-700');
+
+        return `
+          <div onclick="jumpToCardFromTable(${item.num})" class="cursor-pointer px-6 py-5 transition ${rowHighlight}">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+              <div class="lg:col-span-1 font-mono text-sm font-extrabold text-slate-700">${item.code}</div>
+              <div class="lg:col-span-5 text-base sm:text-lg font-bold text-slate-900">${item.indicator}</div>
+              <div class="lg:col-span-2 py-2.5 px-3 rounded-xl bg-teal-50/70 border border-teal-200/80 text-center">
+                <span class="lg:hidden text-[11px] font-bold uppercase text-teal-800 block">2023–24</span>
+                <span class="font-display text-xl sm:text-2xl font-extrabold text-slate-600">${item.y2324.planned}${suffix}</span>
+                <span class="mx-1.5 text-slate-400">→</span>
+                <span class="font-display text-xl sm:text-2xl font-extrabold ${ach2324Cls}">${item.y2324.achieved}${suffix}</span>
+              </div>
+              <div class="lg:col-span-2 py-2.5 px-3 rounded-xl bg-amber-50/70 border border-amber-200/80 text-center">
+                <span class="lg:hidden text-[11px] font-bold uppercase text-amber-800 block">2024–25</span>
+                <span class="font-display text-xl sm:text-2xl font-extrabold text-slate-600">${item.y2425.planned}${suffix}</span>
+                <span class="mx-1.5 text-slate-400">→</span>
+                <span class="font-display text-xl sm:text-2xl font-extrabold ${is2425AchBlank ? 'text-amber-600' : 'text-rose-600'}">${is2425AchBlank ? '—' : item.y2425.achieved + suffix}</span>
+              </div>
+              <div class="lg:col-span-2 py-2.5 px-3 rounded-xl bg-indigo-50/80 border border-indigo-200/80 text-center">
+                <span class="lg:hidden text-[11px] font-bold uppercase text-indigo-800 block">2025–26</span>
+                <span class="font-display text-xl sm:text-2xl font-extrabold text-slate-600">${item.y2526.planned}${suffix}</span>
+                <span class="mx-1.5 text-slate-400">→</span>
+                <span class="font-display text-xl sm:text-2xl font-extrabold ${ach2526SideCls}">${item.y2526.achieved}${suffix}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="slide-animate rounded-2xl overflow-hidden border-2 border-slate-300 shadow-md bg-white">
+          <div class="${group.bannerClass} px-6 py-4 flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-display text-base sm:text-xl font-extrabold tracking-wide">
+              ${group.title}
+            </h3>
+            <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-white/15 text-white">
+              ${items.length} Indicators
+            </span>
+          </div>
+          ${headerColsHtml}
+          <div class="divide-y divide-slate-200">
+            ${cardsRowsHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    // Initialize first slide and Goal-Wise card on load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderSlide();
+      renderGoalWiseTables();
+    });
+  </script>
+</body>
+</html>
