@@ -6,6 +6,8 @@
   <title>3-Year Cycle Slide Deck: Sub Themes 4.1 & 4.2 (2023–26)</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js for High-Visibility Analytics Graphs -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <!-- Google Fonts: Inter & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -202,7 +204,7 @@
   </footer>
 
   <!-- Goal-Wise Yearly Cards Section (One Goal Card at a Time) -->
-  <section id="goalWiseTablesSection" class="max-w-[96vw] 2xl:max-w-[1680px] w-full mx-auto px-3 sm:px-6 lg:px-8 py-8 sm:py-10 no-print">
+  <section id="goalWiseTablesSection" class="max-w-[96vw] 2xl:max-w-[1680px] w-full mx-auto px-3 sm:px-6 lg:px-8 pt-8 sm:pt-10 pb-4 no-print">
     <div class="bg-white rounded-3xl border border-slate-300/90 shadow-xl overflow-hidden">
       <!-- Section Header & Year Tabs -->
       <div class="bg-navy-900 text-white px-6 sm:px-10 py-6 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
@@ -266,6 +268,159 @@
     </div>
   </section>
 
+  <!-- Visual Performance Graphs Section (Normalized % Attainment with Diverse Chart Types) -->
+  <section id="visualGraphsSection" class="max-w-[96vw] 2xl:max-w-[1680px] w-full mx-auto px-3 sm:px-6 lg:px-8 pt-4 pb-12 no-print">
+    <div class="bg-white rounded-3xl border-2 border-slate-300 shadow-2xl overflow-hidden">
+      <!-- Graphs Section Header & Scope Filter -->
+      <div class="bg-gradient-to-r from-navy-900 via-navy-800 to-teal-900 text-white px-6 sm:px-10 py-7 flex flex-col xl:flex-row xl:items-center justify-between gap-5">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-extrabold uppercase tracking-wider bg-teal-400/20 text-teal-200 border border-teal-400/30 mb-2">
+            <svg class="w-4 h-4 text-teal-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/></svg>
+            Normalized % Attainment Analytics
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white">
+            Target Attainment (%) Graphs: Combined & Yearly Cards
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-200 mt-1">
+            Every metric normalized to <strong>Achievement % (Achieved ÷ Planned × 100%)</strong> across Line, Radar, Polar Area & Doughnut visualizations.
+          </p>
+        </div>
+
+        <!-- Graph Metric Type Filter -->
+        <div class="inline-flex flex-wrap p-1.5 rounded-2xl bg-slate-900/80 border border-slate-700 gap-1.5 self-start xl:self-center">
+          <button id="graphScope-all" onclick="switchGraphScope('all')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition tab-btn-active">
+            All Indicators (13)
+          </button>
+          <button id="graphScope-count" onclick="switchGraphScope('count')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition">
+            Count Metrics (9)
+          </button>
+          <button id="graphScope-percent" onclick="switchGraphScope('percent')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition">
+            Percentage Metrics (4)
+          </button>
+        </div>
+      </div>
+
+      <!-- High-Visibility Summary KPI Strip -->
+      <div id="graphKpiStrip" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 px-6 sm:px-10 pt-7 pb-2 bg-slate-100">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <!-- Graph Cards Grid: Combined 3-Year Line Card + Diverse Individual Year Cards -->
+      <div class="p-6 sm:p-10 bg-slate-100 space-y-8">
+
+        <!-- CARD 1 (FULL WIDTH): COMBINED 3-YEAR MULTI-SERIES LINE & AREA TRAJECTORY (%) -->
+        <div class="rounded-3xl bg-white border-2 border-navy-900/20 shadow-xl overflow-hidden">
+          <div class="bg-navy-900 text-white px-6 sm:px-8 py-5 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-md text-[11px] font-extrabold uppercase tracking-wider bg-teal-500/25 text-teal-300 border border-teal-400/30">
+                Combined 3-Year Line & Area Chart (%)
+              </span>
+              <h3 class="font-display text-xl sm:text-2xl font-extrabold text-white mt-1.5">
+                3-Year % Target Attainment Trajectory vs. 100% Benchmark
+              </h3>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5 text-xs font-bold">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-teal-500/20 text-teal-200 border border-teal-400/30">
+                <span class="w-3 h-3 rounded-full bg-teal-400 inline-block"></span> 2023–24 (%)
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500/20 text-amber-200 border border-amber-400/30">
+                <span class="w-3 h-3 rounded-full bg-amber-400 inline-block"></span> 2024–25 (%)
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-500/25 text-indigo-200 border border-indigo-400/30">
+                <span class="w-3 h-3 rounded-full bg-indigo-400 inline-block"></span> 2025–26 (%)
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-500/20 text-rose-200 border border-rose-400/30">
+                <span class="w-3 h-0.5 bg-rose-400 inline-block"></span> 100% Target Line
+              </span>
+            </div>
+          </div>
+
+          <div class="p-6 sm:p-8">
+            <div class="relative h-[390px] sm:h-[440px] w-full">
+              <canvas id="combinedYearsChart"></canvas>
+            </div>
+            <div class="mt-4 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-slate-600">
+              <span>* Values above 100% indicate target over-achievement (e.g., 4.1.7 at 200% in 23–24; 4.1.1 at 333% in 25–26).</span>
+              <span class="text-amber-700 font-bold">Dashed rose line = 100% Planned Benchmark.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARDS 2, 3, 4: INDIVIDUAL YEAR CARDS WITH DIFFERENT GRAPH TYPES (%) -->
+        <div class="grid grid-cols-1 xl:grid-cols-3 gap-6 sm:gap-8">
+
+          <!-- CARD 2: 2023-24 RADAR SPIDER CHART (%) -->
+          <div class="rounded-3xl bg-white border-2 border-teal-600/30 shadow-xl overflow-hidden flex flex-col">
+            <div class="bg-gradient-to-r from-teal-800 to-teal-700 text-white px-6 py-5 flex items-center justify-between gap-2">
+              <div>
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-teal-200 block">Radar Web Chart (%)</span>
+                <h3 class="font-display text-xl sm:text-2xl font-extrabold text-white">2023–24 Attainment %</h3>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-white/15 text-white border border-white/25">
+                Radar Polygon
+              </span>
+            </div>
+            <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+              <div class="relative h-[340px] w-full">
+                <canvas id="chart2324"></canvas>
+              </div>
+              <p class="mt-3 pt-3 border-t border-slate-200 text-xs font-bold text-teal-900 flex items-center justify-between">
+                <span>Teal Web: 2023–24 % Achieved</span>
+                <span>Dashed Ring: 100% Goal</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- CARD 3: 2024-25 DOUGHNUT / RING BREAKDOWN CHART (%) -->
+          <div class="rounded-3xl bg-white border-2 border-amber-500/40 shadow-xl overflow-hidden flex flex-col">
+            <div class="bg-gradient-to-r from-amber-700 to-amber-600 text-white px-6 py-5 flex items-center justify-between gap-2">
+              <div>
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-100 block">Doughnut Status Share (%)</span>
+                <h3 class="font-display text-xl sm:text-2xl font-extrabold text-white">2024–25 Reporting %</h3>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-white/15 text-white border border-white/25">
+                Doughnut Ring
+              </span>
+            </div>
+            <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+              <div class="relative h-[340px] w-full">
+                <canvas id="chart2425"></canvas>
+              </div>
+              <p class="mt-3 pt-3 border-t border-slate-200 text-xs font-bold text-amber-900 flex items-center justify-between">
+                <span>0% Target Attainment</span>
+                <span>100% Unfulfilled / Blank</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- CARD 4: 2025-26 POLAR AREA RADIAL CHART (%) -->
+          <div class="rounded-3xl bg-white border-2 border-indigo-600/35 shadow-xl overflow-hidden flex flex-col">
+            <div class="bg-gradient-to-r from-indigo-900 to-indigo-700 text-white px-6 py-5 flex items-center justify-between gap-2">
+              <div>
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-200 block">Polar Area Radial Chart (%)</span>
+                <h3 class="font-display text-xl sm:text-2xl font-extrabold text-white">2025–26 Attainment %</h3>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-white/15 text-white border border-white/25">
+                Polar Sectors
+              </span>
+            </div>
+            <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+              <div class="relative h-[340px] w-full">
+                <canvas id="chart2526"></canvas>
+              </div>
+              <p class="mt-3 pt-3 border-t border-slate-200 text-xs font-bold text-indigo-900 flex items-center justify-between">
+                <span>Sector Radius = % Achieved</span>
+                <span>Peak: 4.1.1 (333%)</span>
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
   <script>
     // =========================================================================
     // 1. MASTER DATASET (SUB THEME 4.1 & 4.2 ACROSS 2023-24, 2024-25, 2025-26)
@@ -275,6 +430,7 @@
       {
         num: 1,
         code: '4.1.1',
+        shortLabel: '4.1.1 Student/PhD Projects',
         theme: '4.1',
         subThemeTitle: 'Sub Theme 4.1: Sustainable Development Goals (SDG)',
         goalTitle: 'GOAL 1: SDGs in Curriculum, Teaching and Research',
@@ -289,6 +445,7 @@
       {
         num: 2,
         code: '4.1.2',
+        shortLabel: '4.1.2 SDG Curriculum %',
         theme: '4.1',
         subThemeTitle: 'Sub Theme 4.1: Sustainable Development Goals (SDG)',
         goalTitle: 'GOAL 1: SDGs in Curriculum, Teaching and Research',
@@ -303,6 +460,7 @@
       {
         num: 3,
         code: '4.1.3',
+        shortLabel: '4.1.3 Faculty Publications',
         theme: '4.1',
         subThemeTitle: 'Sub Theme 4.1: Sustainable Development Goals (SDG)',
         goalTitle: 'GOAL 1: SDGs in Curriculum, Teaching and Research',
@@ -319,6 +477,7 @@
       {
         num: 4,
         code: '4.1.4',
+        shortLabel: '4.1.4 Dept Activities/Seminars',
         theme: '4.1',
         subThemeTitle: 'Sub Theme 4.1: Sustainable Development Goals (SDG)',
         goalTitle: 'GOAL 2: Collaboration and Extension / Outreach Activities for SDGs',
@@ -333,6 +492,7 @@
       {
         num: 5,
         code: '4.1.5',
+        shortLabel: '4.1.5 Nat/Intl Collaborations',
         theme: '4.1',
         subThemeTitle: 'Sub Theme 4.1: Sustainable Development Goals (SDG)',
         goalTitle: 'GOAL 2: Collaboration and Extension / Outreach Activities for SDGs',
@@ -347,6 +507,7 @@
       {
         num: 6,
         code: '4.1.6',
+        shortLabel: '4.1.6 External Funded Projects',
         theme: '4.1',
         subThemeTitle: 'Sub Theme 4.1: Sustainable Development Goals (SDG)',
         goalTitle: 'GOAL 2: Collaboration and Extension / Outreach Activities for SDGs',
@@ -361,6 +522,7 @@
       {
         num: 7,
         code: '4.1.7',
+        shortLabel: '4.1.7 Outreach Programmes',
         theme: '4.1',
         subThemeTitle: 'Sub Theme 4.1: Sustainable Development Goals (SDG)',
         goalTitle: 'GOAL 2: Collaboration and Extension / Outreach Activities for SDGs',
@@ -375,6 +537,7 @@
       {
         num: 8,
         code: '4.1.8',
+        shortLabel: '4.1.8 Student Volunteering %',
         theme: '4.1',
         subThemeTitle: 'Sub Theme 4.1: Sustainable Development Goals (SDG)',
         goalTitle: 'GOAL 2: Collaboration and Extension / Outreach Activities for SDGs',
@@ -389,6 +552,7 @@
       {
         num: 9,
         code: '4.1.9',
+        shortLabel: '4.1.9 CSA Systems/Initiatives',
         theme: '4.1',
         subThemeTitle: 'Sub Theme 4.1: Sustainable Development Goals (SDG)',
         goalTitle: 'GOAL 2: Collaboration and Extension / Outreach Activities for SDGs',
@@ -405,6 +569,7 @@
       {
         num: 10,
         code: '4.2.1',
+        shortLabel: '4.2.1 Service Learning Curric. %',
         theme: '4.2',
         subThemeTitle: 'Sub Theme 4.2: Service Learning & Community Engagement',
         goalTitle: 'Curriculum Integration of Service Learning',
@@ -419,6 +584,7 @@
       {
         num: 11,
         code: '4.2.2',
+        shortLabel: '4.2.2 Programmes w/ SL',
         theme: '4.2',
         subThemeTitle: 'Sub Theme 4.2: Service Learning & Community Engagement',
         goalTitle: 'Academic Programmes with Service Learning',
@@ -433,6 +599,7 @@
       {
         num: 12,
         code: '4.2.3',
+        shortLabel: '4.2.3 Students in SL %',
         theme: '4.2',
         subThemeTitle: 'Sub Theme 4.2: Service Learning & Community Engagement',
         goalTitle: 'Student Enrolment in Service Learning',
@@ -447,12 +614,15 @@
       {
         num: 13,
         code: '4.2.4',
+        shortLabel: '4.2.4 Impact / Case Studies',
         theme: '4.2',
         subThemeTitle: 'Sub Theme 4.2: Service Learning & Community Engagement',
         goalTitle: 'Societal Impact & Case Study Documentation',
         indicator: 'Impact of Service learning on society',
         guideline: 'Provide qualitative impact analysis and case study documentation',
         type: 'qualitative',
+        unit: 'count',
+        y2324: { planned: 1, achieved: 1 },
         y2324_verbatim: 'Impact Analysis on activity: "The impact of digital platforms on academics,: It is having a positive impact on Scope however over uses impacted negatively on studies."',
         y2324_cleaned: 'Impact Analysis: Digital platforms have positively expanded the scope of academic learning; however, excessive usage has negatively affected student study habits.',
         y2425: { planned: 0, achieved: null },
@@ -467,11 +637,20 @@
       theme: 'all',         // 'all' | '4.1' | '4.2'
       period: 'compare',    // 'compare' | '2324' | '2425' | '2526'
       tableYear: '2324',    // '2324' | '2425' | '2526' | 'all'
+      graphScope: 'all',    // 'all' | 'count' | 'percent'
       currentIndex: 0,      // Index inside filtered slides array
       goalIndex: 0,         // Index inside GOAL_GROUPS (0..2)
       showGuidelines: false,
       showCleanText: false,
       presentationMode: false
+    };
+
+    // Chart instances registry
+    let chartInstances = {
+      combined: null,
+      y2324: null,
+      y2425: null,
+      y2526: null
     };
 
     // =========================================================================
@@ -498,6 +677,7 @@
       });
 
       renderSlide();
+      renderCharts();
     }
 
     function switchPeriod(periodKey) {
@@ -515,6 +695,23 @@
       });
 
       renderSlide();
+    }
+
+    function switchGraphScope(scopeKey) {
+      state.graphScope = scopeKey;
+      ['all', 'count', 'percent'].forEach(sc => {
+        const btn = document.getElementById(`graphScope-${sc}`);
+        if (btn) {
+          if (sc === scopeKey) {
+            btn.classList.add('tab-btn-active');
+            btn.classList.remove('text-slate-300', 'hover:text-white');
+          } else {
+            btn.classList.remove('tab-btn-active');
+            btn.classList.add('text-slate-300', 'hover:text-white');
+          }
+        }
+      });
+      renderCharts();
     }
 
     function prevSlide() {
@@ -1334,10 +1531,448 @@
       `;
     }
 
-    // Initialize first slide and Goal-Wise card on load
+    // =========================================================================
+    // 9. NORMALIZED % ATTAINMENT CHARTS RENDERER (LINE, RADAR, DOUGHNUT, POLAR)
+    // =========================================================================
+    function getChartDatasetItems() {
+      let items = getFilteredSlides();
+      if (state.graphScope === 'count') {
+        items = items.filter(s => s.unit === 'count');
+      } else if (state.graphScope === 'percent') {
+        items = items.filter(s => s.unit === 'percent');
+      }
+      return items;
+    }
+
+    function calcAttainmentPct(planned, achieved) {
+      if (achieved === null || achieved === undefined) return 0;
+      if (!planned || planned === 0) return achieved > 0 ? 100 : 0;
+      return Math.round((achieved / planned) * 100);
+    }
+
+    function renderGraphKpiStrip(items) {
+      const strip = document.getElementById('graphKpiStrip');
+      if (!strip) return;
+
+      const totalCount = items.length;
+      const pcts2324 = items.map(i => calcAttainmentPct(i.y2324.planned, i.y2324.achieved));
+      const pcts2526 = items.map(i => calcAttainmentPct(i.y2526.planned, i.y2526.achieved));
+
+      const avg2324 = totalCount ? Math.round(pcts2324.reduce((a, b) => a + b, 0) / totalCount) : 0;
+      const avg2526 = totalCount ? Math.round(pcts2526.reduce((a, b) => a + b, 0) / totalCount) : 0;
+      const deltaPct = avg2526 - avg2324;
+
+      strip.innerHTML = `
+        <div class="rounded-2xl bg-white border-2 border-teal-600/30 p-5 shadow-md">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-teal-800 block">2023–24 Mean Attainment</span>
+          <div class="flex items-baseline justify-between mt-2">
+            <span class="font-display text-3xl sm:text-4xl font-extrabold text-teal-700">${avg2324}%</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-teal-100 text-teal-900">
+              Baseline Year
+            </span>
+          </div>
+          <p class="text-xs font-semibold text-slate-500 mt-1.5">Average % of planned target achieved</p>
+        </div>
+
+        <div class="rounded-2xl bg-white border-2 border-amber-500/40 p-5 shadow-md">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-amber-800 block">2024–25 Mean Attainment</span>
+          <div class="flex items-baseline justify-between mt-2">
+            <span class="font-display text-3xl sm:text-4xl font-extrabold text-amber-600">0%</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-amber-100 text-amber-900">
+              Reporting Gap
+            </span>
+          </div>
+          <p class="text-xs font-semibold text-slate-500 mt-1.5">0% achieved across all ${totalCount} indicators</p>
+        </div>
+
+        <div class="rounded-2xl bg-white border-2 border-indigo-600/35 p-5 shadow-md">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-800 block">2025–26 Mean Attainment</span>
+          <div class="flex items-baseline justify-between mt-2">
+            <span class="font-display text-3xl sm:text-4xl font-extrabold text-indigo-700">${avg2526}%</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${deltaPct >= 0 ? 'bg-emerald-100 text-emerald-900' : 'bg-rose-100 text-rose-800'}">
+              ${deltaPct >= 0 ? '+' : ''}${deltaPct}% vs 23–24
+            </span>
+          </div>
+          <p class="text-xs font-semibold text-slate-500 mt-1.5">Driven by 333% surge in 4.1.1 & 200% in 4.1.3</p>
+        </div>
+
+        <div class="rounded-2xl bg-navy-900 text-white p-5 shadow-md">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-teal-300 block">Normalized % Scale</span>
+          <div class="flex items-baseline justify-between mt-2">
+            <span class="font-display text-3xl sm:text-4xl font-extrabold text-white">100%</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-teal-500/20 text-teal-200 border border-teal-400/30">
+              Target Line
+            </span>
+          </div>
+          <p class="text-xs font-semibold text-slate-300 mt-1.5">All ${totalCount} metrics unified on % attainment</p>
+        </div>
+      `;
+    }
+
+    function destroyChartIfExists(key) {
+      if (chartInstances[key]) {
+        chartInstances[key].destroy();
+        chartInstances[key] = null;
+      }
+    }
+
+    function renderCharts() {
+      if (typeof Chart === 'undefined') return;
+
+      const items = getChartDatasetItems();
+      renderGraphKpiStrip(items);
+
+      const labels = items.map(i => i.shortLabel);
+      const shortCodes = items.map(i => i.code);
+      const commonFont = {
+        family: "'Inter', sans-serif",
+        weight: '700'
+      };
+
+      const pct2324 = items.map(i => calcAttainmentPct(i.y2324.planned, i.y2324.achieved));
+      const pct2425 = items.map(i => calcAttainmentPct(i.y2425.planned, i.y2425.achieved));
+      const pct2526 = items.map(i => calcAttainmentPct(i.y2526.planned, i.y2526.achieved));
+      const benchmarkLine = items.map(() => 100);
+
+      // -----------------------------------------------------------------------
+      // 1. COMBINED 3-YEAR MULTI-SERIES LINE & AREA CHART (%)
+      // -----------------------------------------------------------------------
+      destroyChartIfExists('combined');
+      const ctxCombined = document.getElementById('combinedYearsChart');
+      if (ctxCombined) {
+        chartInstances.combined = new Chart(ctxCombined, {
+          type: 'line',
+          data: {
+            labels,
+            datasets: [
+              {
+                label: '100% Target Benchmark',
+                data: benchmarkLine,
+                borderColor: '#F43F5E',
+                backgroundColor: 'transparent',
+                borderWidth: 2,
+                borderDash: [7, 5],
+                pointRadius: 0,
+                pointHoverRadius: 0,
+                tension: 0,
+                order: 0
+              },
+              {
+                label: '2023–24 Attainment (%)',
+                data: pct2324,
+                borderColor: '#0D9488',
+                backgroundColor: 'rgba(13, 148, 136, 0.16)',
+                borderWidth: 3.5,
+                pointBackgroundColor: '#0D9488',
+                pointBorderColor: '#FFFFFF',
+                pointBorderWidth: 2,
+                pointRadius: 6,
+                pointHoverRadius: 8,
+                fill: true,
+                tension: 0.28,
+                order: 2
+              },
+              {
+                label: '2024–25 Attainment (%)',
+                data: pct2425,
+                borderColor: '#F59E0B',
+                backgroundColor: 'rgba(245, 158, 11, 0.12)',
+                borderWidth: 3,
+                borderDash: [4, 4],
+                pointBackgroundColor: '#F59E0B',
+                pointBorderColor: '#FFFFFF',
+                pointBorderWidth: 2,
+                pointRadius: 5,
+                pointHoverRadius: 7,
+                fill: false,
+                tension: 0.2,
+                order: 3
+              },
+              {
+                label: '2025–26 Attainment (%)',
+                data: pct2526,
+                borderColor: '#4F46E5',
+                backgroundColor: 'rgba(79, 70, 229, 0.16)',
+                borderWidth: 3.5,
+                pointBackgroundColor: '#4F46E5',
+                pointBorderColor: '#FFFFFF',
+                pointBorderWidth: 2,
+                pointRadius: 6,
+                pointHoverRadius: 8,
+                fill: true,
+                tension: 0.28,
+                order: 1
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: {
+                position: 'top',
+                labels: {
+                  color: '#0F172A',
+                  font: { ...commonFont, size: 12 },
+                  usePointStyle: true,
+                  padding: 16
+                }
+              },
+              tooltip: {
+                backgroundColor: '#0B192C',
+                titleFont: { family: "'Plus Jakarta Sans', sans-serif", size: 13, weight: '800' },
+                bodyFont: { family: "'Inter', sans-serif", size: 12, weight: '600' },
+                padding: 12,
+                cornerRadius: 10,
+                callbacks: {
+                  label: function(ctx) {
+                    if (ctx.dataset.label === '100% Target Benchmark') {
+                      return ' Benchmark Goal: 100%';
+                    }
+                    const item = items[ctx.dataIndex];
+                    const unit = item.unit === 'percent' ? '%' : '';
+                    if (ctx.dataset.label.startsWith('2023–24')) {
+                      return ` 2023–24: ${ctx.parsed.y}% (${item.y2324.achieved}${unit} / ${item.y2324.planned}${unit})`;
+                    }
+                    if (ctx.dataset.label.startsWith('2024–25')) {
+                      const achStr = item.y2425.achieved === null ? 'Blank' : `${item.y2425.achieved}${unit}`;
+                      return ` 2024–25: ${ctx.parsed.y}% (${achStr} / ${item.y2425.planned}${unit})`;
+                    }
+                    return ` 2025–26: ${ctx.parsed.y}% (${item.y2526.achieved}${unit} / ${item.y2526.planned}${unit})`;
+                  }
+                }
+              }
+            },
+            scales: {
+              x: {
+                grid: { display: false },
+                ticks: {
+                  color: '#1E293B',
+                  font: { ...commonFont, size: 11 },
+                  maxRotation: 35,
+                  minRotation: 20
+                }
+              },
+              y: {
+                beginAtZero: true,
+                grid: { color: '#E2E8F0' },
+                ticks: {
+                  color: '#334155',
+                  font: { ...commonFont, size: 12 },
+                  callback: (val) => `${val}%`
+                }
+              }
+            }
+          }
+        });
+      }
+
+      // -----------------------------------------------------------------------
+      // 2. CARD 2 (2023–24): RADAR SPIDER CHART (%)
+      // -----------------------------------------------------------------------
+      destroyChartIfExists('y2324');
+      const ctx2324 = document.getElementById('chart2324');
+      if (ctx2324) {
+        chartInstances.y2324 = new Chart(ctx2324, {
+          type: 'radar',
+          data: {
+            labels: shortCodes,
+            datasets: [
+              {
+                label: '2023–24 Achieved (%)',
+                data: pct2324,
+                backgroundColor: 'rgba(13, 148, 136, 0.28)',
+                borderColor: '#0D9488',
+                borderWidth: 3,
+                pointBackgroundColor: '#0D9488',
+                pointBorderColor: '#FFFFFF',
+                pointBorderWidth: 2,
+                pointRadius: 5
+              },
+              {
+                label: '100% Target Ring',
+                data: benchmarkLine,
+                backgroundColor: 'transparent',
+                borderColor: '#94A3B8',
+                borderWidth: 1.5,
+                borderDash: [5, 5],
+                pointRadius: 0
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: 'top',
+                labels: { color: '#0F172A', font: { ...commonFont, size: 11 }, usePointStyle: true }
+              },
+              tooltip: {
+                backgroundColor: '#0B192C',
+                callbacks: {
+                  title: (t) => items[t[0].dataIndex].shortLabel,
+                  label: (ctx) => {
+                    if (ctx.datasetIndex === 1) return ' Target Ring: 100%';
+                    const item = items[ctx.dataIndex];
+                    const unit = item.unit === 'percent' ? '%' : '';
+                    return ` Achieved: ${ctx.parsed.r}% (${item.y2324.achieved}${unit} of ${item.y2324.planned}${unit})`;
+                  }
+                }
+              }
+            },
+            scales: {
+              r: {
+                beginAtZero: true,
+                angleLines: { color: '#CBD5E1' },
+                grid: { color: '#E2E8F0' },
+                pointLabels: { color: '#0F172A', font: { ...commonFont, size: 11 } },
+                ticks: {
+                  backdropColor: 'transparent',
+                  color: '#475569',
+                  font: { size: 10, weight: '700' },
+                  callback: (v) => `${v}%`
+                }
+              }
+            }
+          }
+        });
+      }
+
+      // -----------------------------------------------------------------------
+      // 3. CARD 3 (2024–25): DOUGHNUT RING BREAKDOWN CHART (%)
+      // -----------------------------------------------------------------------
+      destroyChartIfExists('y2425');
+      const ctx2425 = document.getElementById('chart2425');
+      if (ctx2425) {
+        const total = items.length || 1;
+        const plannedZeroAchCount = items.filter(i => (i.y2425.planned || 0) > 0 && i.y2425.achieved === 0).length;
+        const blankCellsCount = items.filter(i => i.y2425.achieved === null).length;
+        const metCount = items.filter(i => (i.y2425.achieved || 0) > 0).length;
+
+        const metShare = Math.round((metCount / total) * 100);
+        const zeroAchShare = Math.round((plannedZeroAchCount / total) * 100);
+        const blankShare = Math.max(0, 100 - metShare - zeroAchShare);
+
+        chartInstances.y2425 = new Chart(ctx2425, {
+          type: 'doughnut',
+          data: {
+            labels: [
+              `Target Achieved (${metShare}%)`,
+              `Planned Set, 0% Achieved (${zeroAchShare}%)`,
+              `Not Reported / Blank (${blankShare}%)`
+            ],
+            datasets: [
+              {
+                data: [metShare, zeroAchShare, blankShare],
+                backgroundColor: ['#0D9488', '#E11D48', '#F59E0B'],
+                borderColor: '#FFFFFF',
+                borderWidth: 3,
+                hoverOffset: 8
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '62%',
+            plugins: {
+              legend: {
+                position: 'bottom',
+                labels: {
+                  color: '#0F172A',
+                  font: { ...commonFont, size: 11 },
+                  usePointStyle: true,
+                  padding: 12
+                }
+              },
+              tooltip: {
+                backgroundColor: '#0B192C',
+                callbacks: {
+                  label: (ctx) => ` ${ctx.label}`
+                }
+              }
+            }
+          }
+        });
+      }
+
+      // -----------------------------------------------------------------------
+      // 4. CARD 4 (2025–26): POLAR AREA RADIAL CHART (%)
+      // -----------------------------------------------------------------------
+      destroyChartIfExists('y2526');
+      const ctx2526 = document.getElementById('chart2526');
+      if (ctx2526) {
+        const polarColors = items.map(i => {
+          const pct = calcAttainmentPct(i.y2526.planned, i.y2526.achieved);
+          if (pct > 100) return 'rgba(16, 185, 129, 0.78)';   // Emerald: Exceeded (>100%)
+          if (pct === 100) return 'rgba(79, 70, 229, 0.78)';  // Indigo: 100% Met
+          if (pct > 0) return 'rgba(245, 158, 11, 0.78)';     // Amber: Partial %
+          return 'rgba(225, 29, 72, 0.35)';                   // Rose: 0% Achieved
+        });
+
+        chartInstances.y2526 = new Chart(ctx2526, {
+          type: 'polarArea',
+          data: {
+            labels: shortCodes,
+            datasets: [
+              {
+                label: '2025–26 Attainment (%)',
+                data: pct2526,
+                backgroundColor: polarColors,
+                borderColor: '#FFFFFF',
+                borderWidth: 2
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: 'right',
+                labels: {
+                  color: '#0F172A',
+                  font: { ...commonFont, size: 10 },
+                  boxWidth: 10,
+                  padding: 8
+                }
+              },
+              tooltip: {
+                backgroundColor: '#0B192C',
+                callbacks: {
+                  title: (t) => items[t[0].dataIndex].shortLabel,
+                  label: (ctx) => {
+                    const item = items[ctx.dataIndex];
+                    const unit = item.unit === 'percent' ? '%' : '';
+                    return ` Attainment: ${ctx.parsed.r}% (${item.y2526.achieved}${unit} of ${item.y2526.planned}${unit})`;
+                  }
+                }
+              }
+            },
+            scales: {
+              r: {
+                beginAtZero: true,
+                grid: { color: '#E2E8F0' },
+                ticks: {
+                  backdropColor: 'transparent',
+                  color: '#475569',
+                  font: { size: 10, weight: '700' },
+                  callback: (v) => `${v}%`
+                }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    // Initialize first slide, Goal-Wise card, and Charts on load
     window.addEventListener('DOMContentLoaded', () => {
       renderSlide();
       renderGoalWiseTables();
+      renderCharts();
     });
   </script>
 </body>
